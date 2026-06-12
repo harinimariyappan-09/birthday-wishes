@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 20th Birthday Harshii 💙</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(180deg,#020617,#0f172a,#1e3a8a,#2563eb,#60a5fa);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:5rem;
+    font-weight:800;
+
+    text-shadow:
+    0 0 15px #60a5fa,
+    0 0 35px #60a5fa,
+    0 0 60px #2563eb;
+
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+
+    from{
+        text-shadow:
+        0 0 15px #60a5fa,
+        0 0 35px #60a5fa;
+    }
+
+    to{
+        text-shadow:
+        0 0 25px #93c5fd,
+        0 0 60px #60a5fa,
+        0 0 90px #2563eb;
+    }
+}
+
+.hero h2{
+    color:#bfdbfe;
+    margin:15px 0;
+}
+
+.btn{
+    margin-top:20px;
+    padding:15px 30px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.message{
+    display:none;
+    margin-top:20px;
+    max-width:700px;
+}
+
+.memory{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+.memory img{
+    width:80%;
+    max-width:900px;
+    border-radius:20px;
+}
+
+.memory h2{
+    margin-top:20px;
+}
+
+.reveal{
+    opacity:0;
+    transform:translateY(100px);
+    transition:1s;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.float{
+    position:fixed;
+    bottom:-100px;
+    font-size:35px;
+    animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0);}
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+footer{
+    padding:30px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="nenjukkul.mp3" type="audio/mpeg">
+</audio>
+
+<section class="hero">
+<h1>🎂 Happy 20th Birthday 🎂</h1>
+<h2>Harshii 💙</h2>
+
+<p id="typing"></p>
+
+<button class="btn" onclick="startCelebration()">
+🎁 Open My Birthday Surprise
+</button>
+
+<div id="surprise" class="message">
+Harshii 💙, Happy 20th Birthday.
+I miss you so much and wish you endless happiness.
+— Harini 💙
+</div>
+</section>
+
+<section class="memory reveal">
+<img src="images/harshii1.jpg">
+<h2>💙 First Memory</h2>
+</section>
+
+<section class="memory reveal">
+<img src="images/harshii2.jpg">
+<h2>✨ Your Smile</h2>
+</section>
+
+<section class="memory reveal">
+<img src="images/harshii3.jpg">
+<h2>🌸 Beautiful Memories</h2>
+</section>
+
+<section class="memory reveal">
+<img src="images/harshii4.jpg">
+<h2>🌙 Special Person</h2>
+</section>
+
+<section class="memory reveal">
+<img src="images/harshii5.jpg">
+<h2>💖 I Miss You</h2>
+</section>
+
+<section class="memory reveal">
+<img src="images/harshii6.jpg">
+<h2>🎂 Happiest Birthday thangooo</h2>
+</section>
+
+<footer>
+Made with 💙 by Harini
+</footer>
+
+<script>
+
+const text =
+"Dear Harshii 💙, Happy 20th Birthday. May your life be filled with happiness, success and beautiful memories.";
+
+let i = 0;
+
+function typeWriter(){
+
+    if(i < text.length){
+
+        document.getElementById("typing").innerHTML += text.charAt(i);
+
+        i++;
+
+        setTimeout(typeWriter,40);
+    }
+}
+
+typeWriter();
+
+function startCelebration(){
+
+    document.getElementById("surprise").style.display = "block";
+
+    const music = document.getElementById("bgMusic");
+
+    if(music){
+        music.play();
+    }
+
+    const emojis = [
+        "💙","🩵","🎂","🧁",
+        "🍰","🧸","✨","🌸",
+        "💖","🎉"
+    ];
+
+    for(let i=0;i<60;i++){
+
+        const e = document.createElement("div");
+
+        e.classList.add("float");
+
+        e.innerHTML =
+        emojis[Math.floor(Math.random()*emojis.length)];
+
+        e.style.left =
+        Math.random()*100 + "vw";
+
+        e.style.animationDuration =
+        (Math.random()*5+5)+"s";
+
+        document.body.appendChild(e);
+
+        setTimeout(()=>{
+            e.remove();
+        },10000);
+    }
+}
+
+function reveal(){
+
+    const sections =
+    document.querySelectorAll(".reveal");
+
+    sections.forEach(section=>{
+
+        const top =
+        section.getBoundingClientRect().top;
+
+        if(top < window.innerHeight-100){
+
+            section.classList.add("active");
+        }
+    });
+}
+
+window.addEventListener("scroll",reveal);
+window.addEventListener("load",reveal);
+
+</script>
+
+</body>
+</html>
+
